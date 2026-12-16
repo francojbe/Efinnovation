@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://kit.fontawesome.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-p.fontawesome.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://ka-p.fontawesome.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://ka-p.fontawesome.com https://auto.efinnovation.cl https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://www.google.cl https://www.googletagmanager.com https://static.cloudflareinsights.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://kit.fontawesome.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ka-p.fontawesome.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://assets.calendly.com; font-src 'self' data: https://fonts.gstatic.com https://ka-p.fontawesome.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://ka-p.fontawesome.com https://auto.efinnovation.cl https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://www.google.cl https://www.googletagmanager.com https://static.cloudflareinsights.com https://cloudflareinsights.com https://calendly.com https://assets.calendly.com; frame-src 'self' https://calendly.com;">
     <title>¡Gracias por tu solicitud! | Efinnovation</title>
 
     <meta name="robots" content="noindex, nofollow">
@@ -24,15 +24,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=4.1">
+    <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+    <script src="js/lead-capture.js?v=1.1" defer></script>
+    <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
     <style>
         .thanks-wrapper { display: flex; flex-direction: column; min-height: 100vh; justify-content: space-between; text-align: center; }
         .thanks-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 120px 24px 60px; }
-        .thanks-card { max-width: 640px; width: 100%; background: linear-gradient(180deg, #111827 0%, #0B0F17 100%); border: 1px solid rgba(16,185,129,0.3); border-radius: 16px; padding: 48px 36px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .thanks-card { max-width: 820px; width: 100%; background: linear-gradient(180deg, #111827 0%, #0B0F17 100%); border: 1px solid rgba(16,185,129,0.3); border-radius: 16px; padding: 44px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .thanks-booking-box { margin: 24px auto 28px; text-align: left; background: rgba(11,15,23,0.85); border: 1px solid rgba(56,189,248,0.24); border-radius: 14px; padding: 20px; }
+        .thanks-booking-box h2 { font-family: var(--font-heading); font-size: 1.2rem; color: #F8FAFC; margin: 0 0 6px; }
+        .thanks-booking-box p { font-size: 0.92rem; color: #94a3b8; margin: 0 0 14px; }
+        .thanks-calendly-embed { min-width: 280px; height: 660px; border-radius: 10px; overflow: hidden; background: #0B0F17; }
         .thanks-icon { font-size: 3.2rem; color: #10B981; margin-bottom: 18px; }
+        .thanks-folio { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.12); color: #34D399; border: 1px solid rgba(16,185,129,0.35); border-radius: 999px; padding: 6px 16px; font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; margin-bottom: 16px; }
         .thanks-title { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 2.6rem); color: #F8FAFC; margin-bottom: 14px; font-weight: 700; }
-        .thanks-text { font-size: 1.06rem; color: #94a3b8; max-width: 540px; margin: 0 auto 28px; line-height: 1.65; }
+        .thanks-text { font-size: 1.06rem; color: #94a3b8; max-width: 540px; margin: 0 auto 24px; line-height: 1.65; }
+        .thanks-schedule-note { font-size: 0.94rem; color: #7DD3FC; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.24); border-radius: 10px; padding: 10px 16px; max-width: 500px; margin: 0 auto 24px; line-height: 1.5; }
         .thanks-founder { display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 12px 18px; margin-bottom: 28px; text-align: left; }
         .thanks-founder img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #38BDF8; }
         .thanks-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
@@ -66,8 +75,10 @@
     <main class="thanks-main">
         <div class="thanks-card">
             <div class="thanks-icon"><i class="fas fa-check-circle"></i></div>
+            <div id="thanks-folio" class="thanks-folio" hidden></div>
             <h1 class="thanks-title">¡Solicitud recibida!</h1>
-            <p class="thanks-text">Revisaré personalmente tus antecedentes y te contactaré en menos de 24 horas hábiles para coordinar tu diagnóstico inicial sin costo. Si deseas avanzar de inmediato, confirma tu solicitud por WhatsApp.</p>
+            <p class="thanks-text">Tu solicitud quedó registrada y fue enviada al correo de Franco (<strong>contacto@efinnovation.cl</strong>). Revisaré personalmente tus antecedentes y te responderé en menos de 24 horas hábiles para coordinar tu diagnóstico inicial sin costo.</p>
+            <p id="thanks-schedule-note" class="thanks-schedule-note" hidden></p>
             <div class="thanks-founder">
                 <img src="assets/img/founder-franco.webp" alt="Franco Blanco — Fundador de Efinnovation" width="48" height="48">
                 <div>
@@ -75,26 +86,75 @@
                     <span style="color:#38BDF8; font-size:0.8rem; font-family:var(--font-mono);">Ing. en Informática · Magíster en Seguridad de la Información</span>
                 </div>
             </div>
+            <div class="thanks-booking-box">
+                <h2><i class="fas fa-calendar-check" style="color:#38BDF8; margin-right:8px;"></i>Agenda tu sesión ahora (30 min · Google Meet)</h2>
+                <p>Si quieres avanzar hoy mismo, elige tu horario directo aquí abajo; recibirás el enlace de Google Meet automático en tu correo.</p>
+                <div id="calendly-inline-container" class="thanks-calendly-embed"></div>
+            </div>
             <div class="thanks-actions">
+                <a id="thanks-booking-btn" href="https://calendly.com/franco-blanco-efinnovation/30min" data-booking-cta target="_blank" rel="noopener noreferrer" class="btn-corp-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-calendar-check"></i> Abrir calendario en nueva pestaña (30 min)
+                </a>
+                <a id="thanks-wa-btn" href="https://wa.me/56974263408?text=Hola%20Franco%20(Efinnovation),%20acabo%20de%20enviar%20el%20formulario%20de%20diagn%C3%B3stico%20y%20me%20gustar%C3%ADa%20coordinar%20la%20reuni%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn-corp-secondary" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fab fa-whatsapp"></i> Confirmar o acelerar por WhatsApp
+                </a>
                 <a href="/" class="btn-corp-secondary" style="display: inline-flex; align-items: center; gap: 8px;">
                     <i class="fas fa-arrow-left"></i> Volver al inicio
-                </a>
-                <a id="thanks-wa-btn" href="https://wa.me/56974263408?text=Hola%20Franco%20(Efinnovation),%20acabo%20de%20enviar%20el%20formulario%20de%20diagn%C3%B3stico%20y%20me%20gustar%C3%ADa%20coordinar%20la%20reuni%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn-corp-primary" style="display: inline-flex; align-items: center; gap: 8px;">
-                    <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
                 </a>
             </div>
         </div>
     </main>
     <script>
-        (function() {
+        document.addEventListener('DOMContentLoaded', function() {
             try {
-                var savedWa = sessionStorage.getItem('efi_last_wa_url');
+                var lastLeadRaw = sessionStorage.getItem('efi_last_lead');
+                var lastLead = lastLeadRaw ? JSON.parse(lastLeadRaw) : null;
+
+                var folioEl = document.getElementById('thanks-folio');
+                if (folioEl && lastLead && lastLead.folio) {
+                    folioEl.textContent = 'Solicitud registrada · Folio ' + lastLead.folio;
+                    folioEl.removeAttribute('hidden');
+                }
+
+                var scheduleEl = document.getElementById('thanks-schedule-note');
+                if (scheduleEl && lastLead && lastLead.schedule_preference) {
+                    scheduleEl.textContent = 'Preferencia horaria indicada: ' + lastLead.schedule_preference;
+                    scheduleEl.removeAttribute('hidden');
+                }
+
+                var savedWa = (lastLead && lastLead.waUrl) || sessionStorage.getItem('efi_last_wa_url');
                 var btn = document.getElementById('thanks-wa-btn');
                 if (savedWa && btn) {
                     btn.href = savedWa;
                 }
+
+                var embedTarget = document.getElementById('calendly-inline-container');
+                var baseUrl = (window.EFI_CONFIG && window.EFI_CONFIG.BOOKING_URL)
+                    ? window.EFI_CONFIG.BOOKING_URL
+                    : 'https://calendly.com/franco-blanco-efinnovation/30min';
+                var themeParams = 'hide_event_type_details=1&hide_gdpr_banner=1&background_color=0b0f17&text_color=f8fafc&primary_color=0284c7';
+                var inlineUrl = baseUrl + (baseUrl.indexOf('?') === -1 ? '?' : '&') + themeParams;
+                var tries = 0;
+
+                function mountCalendly() {
+                    if (!embedTarget) return;
+                    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+                        window.Calendly.initInlineWidget({
+                            url: inlineUrl,
+                            parentElement: embedTarget,
+                            prefill: {
+                                name: (lastLead && lastLead.name) ? String(lastLead.name) : '',
+                                email: (lastLead && lastLead.email) ? String(lastLead.email) : ''
+                            }
+                        });
+                    } else if (tries < 25) {
+                        tries += 1;
+                        setTimeout(mountCalendly, 200);
+                    }
+                }
+                mountCalendly();
             } catch (_) {}
-        })();
+        });
     </script>
 
     <!-- Footer Corporativo Unificado -->

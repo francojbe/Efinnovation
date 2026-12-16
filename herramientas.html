@@ -21,9 +21,12 @@
     <link rel="canonical" href="https://efinnovation.cl/herramientas.html">
 
     <!-- CSS & Fonts -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/img/hero-logo.png">
+
+    <!-- Lead Capture Module -->
+    <script src="js/lead-capture.js?v=1.1" defer></script>
 
     <!-- SheetJS CDN para exportaciones -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -548,10 +551,305 @@
             margin-top: auto;
         }
 
+        [hidden] { display: none !important; }
+
+        .expert-support-cta {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(11, 15, 23, 0.96));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .expert-support-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .expert-support-info h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .expert-support-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .btn-expert-wa {
+            background: #25D366;
+            color: #0B0F17;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-expert-wa:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .expert-support-cta .tool-lead-card {
+            background: rgba(11, 15, 23, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            margin: 0;
+            width: 100%;
+            box-shadow: none;
+        }
+
+        .expert-support-cta .tool-lead-header {
+            margin-bottom: 18px;
+        }
+
+        .expert-support-cta .tool-lead-header h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .expert-support-cta .tool-lead-header h4 i {
+            color: var(--tool-accent);
+        }
+
+        .expert-support-cta .tool-lead-header p {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .inline-lead-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inline-lead-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .inline-lead-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .inline-lead-field label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .inline-lead-field input {
+            width: 100%;
+            padding: 11px 14px;
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .inline-lead-field input::placeholder {
+            color: #64748b;
+        }
+
+        .inline-lead-field input:focus {
+            outline: none;
+            border-color: var(--tool-accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        .inline-lead-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-inline-submit {
+            background: var(--corporate-blue, #0284C7);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-inline-submit:hover:not(:disabled) {
+            background: var(--corporate-blue-hover, #0369A1);
+            transform: translateY(-1px);
+        }
+
+        .btn-inline-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-inline-booking {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-inline-booking:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--tool-accent);
+        }
+
+        .inline-lead-privacy {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .inline-lead-privacy i {
+            color: var(--tool-green);
+            margin-right: 4px;
+        }
+
+        .inline-lead-privacy a {
+            color: var(--tool-accent);
+            text-decoration: underline;
+        }
+
+        .form-error-box {
+            display: none;
+            margin-top: 4px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.42);
+            color: #f8fafc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .form-error-box.visible {
+            display: block;
+        }
+
+        .form-error-box .form-fallback-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .inline-lead-success {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inline-lead-success .inline-lead-actions {
+            justify-content: flex-start;
+        }
+
+        .inline-lead-success .inline-lead-actions a {
+            margin-top: 14px;
+        }
+
+        .inline-success-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .inline-success-head > i {
+            color: var(--tool-green);
+            font-size: 1.4rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .inline-success-head strong {
+            display: block;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .inline-success-folio {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .inline-success-folio code {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--tool-accent);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
         @media (max-width: 768px) {
             .workspace-body { padding: 20px 16px; }
             .tool-form-grid { grid-template-columns: 1fr; }
             .kpi-row { grid-template-columns: 1fr 1fr; }
+            .expert-support-cta { padding: 22px 18px; }
+            .expert-support-top { flex-direction: column; text-align: center; }
+            .inline-lead-grid { grid-template-columns: 1fr; }
+            .inline-lead-actions { flex-direction: column; align-items: stretch; }
+            .btn-inline-submit { width: 100%; }
         }
 
         /* Print Style para Cotizador */
@@ -805,18 +1103,82 @@
     <!-- Banner de Soporte Profesional / Consultoría -->
     <div style="max-width: 1140px; margin: 0 auto 80px; padding: 0 20px;">
         <div class="expert-support-cta" style="margin-bottom:0;">
-            <div class="expert-support-info">
-                <h3>¿Necesitas automatizar procesos contables complejos o conectar tu ERP al SII?</h3>
-                <p>
-                    En Efinnovation diseñamos software privado a medida, agentes de IA sin alucinaciones y flujos en
-                    Python/n8n para estudios contables y empresas en Chile. Habla directamente con Franco Blanco
-                    (Ingeniero en Informática y Magíster en Seguridad de la Información).
-                </p>
+            <div class="expert-support-top">
+                <div class="expert-support-info">
+                    <h3>¿Necesitas automatizar procesos contables complejos o conectar tu ERP al SII?</h3>
+                    <p>
+                        En Efinnovation diseñamos software privado a medida, agentes de IA sin alucinaciones y flujos en
+                        Python/n8n para estudios contables y empresas en Chile. Habla directamente con Franco Blanco
+                        (Ingeniero en Informática y Magíster en Seguridad de la Información).
+                    </p>
+                </div>
+                <a href="https://wa.me/56974263408?text=Hola%20Franco,%20estoy%20usando%20la%20suite%20de%20herramientas%20de%20Efinnovation%20y%20me%20gustar%C3%ADa%20evaluar%20una%20automatizaci%C3%B3n%20para%20mi%20empresa."
+                    target="_blank" rel="noopener noreferrer" class="btn-expert-wa">
+                    <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
+                </a>
             </div>
-            <a href="https://wa.me/56974263408?text=Hola%20Franco,%20estoy%20usando%20la%20suite%20de%20herramientas%20de%20Efinnovation%20y%20me%20gustar%C3%ADa%20evaluar%20una%20automatizaci%C3%B3n%20para%20mi%20empresa."
-                target="_blank" rel="noopener noreferrer" class="btn-expert-wa">
-                <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
-            </a>
+
+            <div class="tool-lead-card">
+                <div class="tool-lead-header">
+                    <h4><i class="fas fa-paper-plane" aria-hidden="true"></i> Solicita una evaluación técnica para automatizar este flujo</h4>
+                    <p>Déjanos tus datos de contacto y te respondemos en menos de 24 horas hábiles. Los valores y cálculos de tu sesión permanecen 100% locales en tu navegador.</p>
+                </div>
+
+                <form id="tool-lead-form" class="inline-lead-form" method="POST">
+                    <div class="inline-lead-grid">
+                        <div class="inline-lead-field">
+                            <label for="tool-lead-name">Nombre *</label>
+                            <input type="text" id="tool-lead-name" name="name" placeholder="Ej: Carolina Muñoz" autocomplete="name" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="tool-lead-email">Correo *</label>
+                            <input type="email" id="tool-lead-email" name="email" placeholder="nombre@tuempresa.cl" autocomplete="email" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="tool-lead-phone">WhatsApp o teléfono *</label>
+                            <input type="tel" id="tool-lead-phone" name="phone" placeholder="+56 9 XXXX XXXX" autocomplete="tel" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="tool-lead-process">¿Qué proceso o ERP quieres conectar? (Opcional)</label>
+                            <input type="text" id="tool-lead-process" name="message" placeholder="Ej: Softland, Defontana, Nubox, Excel">
+                        </div>
+                    </div>
+
+                    <div class="inline-lead-actions">
+                        <button type="submit" class="btn-inline-submit" id="tool-lead-submit">
+                            <span>Solicitar evaluación gratuita</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        <p class="inline-lead-privacy">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Zero-Knowledge: nunca enviamos tus cálculos. Al enviar aceptas nuestra
+                            <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.
+                        </p>
+                    </div>
+
+                    <div id="form-fallback-tools" class="form-error-box" role="alert"></div>
+                </form>
+
+                <div id="tool-lead-success" class="inline-lead-success" role="status" aria-live="polite" hidden>
+                    <div class="inline-success-head">
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        <div>
+                            <strong>¡Solicitud registrada!</strong>
+                            <p class="inline-success-folio">
+                                Folio de seguimiento: <code id="tool-lead-folio"></code>. Te contactaremos en menos de 24 horas hábiles sin interrumpir tus cálculos actuales.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="inline-lead-actions">
+                        <a id="tool-lead-wa" href="https://wa.me/56974263408" target="_blank" rel="noopener noreferrer" class="btn-expert-wa" hidden>
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Continuar por WhatsApp
+                        </a>
+                        <a href="https://calendly.com/franco-blanco-efinnovation/30min" data-booking-cta hidden target="_blank" rel="noopener noreferrer" class="btn-inline-booking">
+                            <i class="fas fa-calendar-check" aria-hidden="true"></i> Agendar videollamada (30 min)
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -849,6 +1211,7 @@
                     <a href="herramientas.html" style="color: var(--accent); text-decoration: none; font-weight: 700;">Herramientas Gratuitas</a> ·
                     <a href="lre-dt.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">Validador LRE DT</a> ·
                     <a href="blog.html" style="color: var(--text-muted); text-decoration: none;">Blog B2B</a> ·
+                    <a href="liderazgo.html" style="color: var(--text-muted); text-decoration: none;">Liderazgo</a> ·
                     <a href="contabilidad.html" style="color: var(--text-muted); text-decoration: none;">Solución Contable</a> ·
                     <a href="retail.html" style="color: var(--text-muted); text-decoration: none;">Retail</a> ·
                     <a href="logistica.html" style="color: var(--text-muted); text-decoration: none;">Logística</a>
@@ -856,7 +1219,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Efinnovation · Consultoría en Ingeniería, Automatización e IA. Todos los derechos reservados.</p>
+            <p>&copy; 2026 Efinnovation · Consultoría en Ingeniería, Automatización e IA. Todos los derechos reservados. &nbsp;|&nbsp; <a href="privacidad.html" style="color: var(--text-muted); text-decoration: underline;">Política de Privacidad</a></p>
         </div>
     </footer>
 
@@ -986,18 +1349,18 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Sueldo Base Mensual ($):</label>
+                        <label for="s-base">Sueldo Base Mensual ($):</label>
                         <input type="number" id="s-base" value="850000" step="10000" oninput="calcSueldos()">
                     </div>
                     <div class="tool-field">
-                        <label>Gratificación Legal:</label>
+                        <label for="s-grat">Gratificación Legal:</label>
                         <select id="s-grat" onchange="calcSueldos()">
                             <option value="25" selected>Art. 50 (25% con tope de 4.75 IMM / mes = $213.354)</option>
                             <option value="0">No aplica / Pactada en contrato</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>AFP del Trabajador:</label>
+                        <label for="s-afp">AFP del Trabajador:</label>
                         <select id="s-afp" onchange="calcSueldos()">
                             <option value="uno">AFP Uno (10.46%)</option>
                             <option value="modelo">AFP Modelo (10.58%)</option>
@@ -1009,25 +1372,25 @@
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Sistema de Salud:</label>
+                        <label for="s-salud-tipo">Sistema de Salud:</label>
                         <select id="s-salud-tipo" onchange="toggleSaludInput(); calcSueldos();">
                             <option value="fonasa" selected>Fonasa (7% legal)</option>
                             <option value="isapre">Isapre (Monto pactado en UF)</option>
                         </select>
                     </div>
                     <div class="tool-field" id="s-isapre-box" style="display:none;">
-                        <label>Plan Isapre en UF:</label>
+                        <label for="s-isapre-uf">Plan Isapre en UF:</label>
                         <input type="number" id="s-isapre-uf" value="3.5" step="0.1" oninput="calcSueldos()">
                     </div>
                     <div class="tool-field">
-                        <label>Tipo de Contrato (Seguro de Cesantía):</label>
+                        <label for="s-contrato">Tipo de Contrato (Seguro de Cesantía):</label>
                         <select id="s-contrato" onchange="calcSueldos()">
                             <option value="indefinido" selected>Indefinido (Trabajador 0.6% / Empleador 2.4%)</option>
                             <option value="plazofijo">Plazo Fijo / Por Obra (Trabajador 0.0% / Empleador 3.0%)</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Jornada Semanal (Ley 40 Horas):</label>
+                        <label for="s-jornada">Jornada Semanal (Ley 40 Horas):</label>
                         <select id="s-jornada" onchange="calcSueldos()">
                             <option value="40" selected>40 Horas semanales (Régimen Definitivo)</option>
                             <option value="42">42 Horas semanales</option>
@@ -1036,7 +1399,7 @@
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Asignaciones No Imponibles (Colación + Movilización $):</label>
+                        <label for="s-noimp">Asignaciones No Imponibles (Colación + Movilización $):</label>
                         <input type="number" id="s-noimp" value="80000" step="5000" oninput="calcSueldos()">
                     </div>
                 </div>
@@ -1048,19 +1411,19 @@
                         </summary>
                         <div class="tool-form-grid" style="margin-top:16px;">
                             <div class="tool-field">
-                                <label>Comisiones Variables Devengadas ($):</label>
+                                <label for="s-comisiones">Comisiones Variables Devengadas ($):</label>
                                 <input type="number" id="s-comisiones" value="0" step="10000" oninput="calcSueldos()">
                             </div>
                             <div class="tool-field">
-                                <label>Días hábiles laborados (para semana corrida):</label>
+                                <label for="s-dias-hab">Días hábiles laborados (para semana corrida):</label>
                                 <input type="number" id="s-dias-hab" value="20" min="1" max="27" oninput="calcSueldos()">
                             </div>
                             <div class="tool-field">
-                                <label>Domingos y Festivos del mes:</label>
+                                <label for="s-dias-desc">Domingos y Festivos del mes:</label>
                                 <input type="number" id="s-dias-desc" value="5" min="0" max="10" oninput="calcSueldos()">
                             </div>
                             <div class="tool-field">
-                                <label>Horas Extras al 50%:</label>
+                                <label for="s-he">Horas Extras al 50%:</label>
                                 <input type="number" id="s-he" value="0" min="0" max="60" oninput="calcSueldos()">
                             </div>
                         </div>
@@ -1240,11 +1603,11 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Monto Bruto del Bono / Gratificación a Reliquidar ($):</label>
+                        <label for="rq-bono">Monto Bruto del Bono / Gratificación a Reliquidar ($):</label>
                         <input type="number" id="rq-bono" value="3000000" step="100000" oninput="calcReliquidacion()">
                     </div>
                     <div class="tool-field">
-                        <label>Período de Devengo (Meses a distribuir):</label>
+                        <label for="rq-meses">Período de Devengo (Meses a distribuir):</label>
                         <select id="rq-meses" onchange="calcReliquidacion()">
                             <option value="3">3 Meses (Trimestral)</option>
                             <option value="6">6 Meses (Semestral)</option>
@@ -1252,7 +1615,7 @@
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Sueldo Tributable Promedio Mensual Original ($):</label>
+                        <label for="rq-sueldo">Sueldo Tributable Promedio Mensual Original ($):</label>
                         <input type="number" id="rq-sueldo" value="1800000" step="50000" oninput="calcReliquidacion()">
                         <small style="color:var(--text-muted); font-size:0.75rem;">Total imponible menos descuentos previsionales y de salud.</small>
                     </div>
@@ -1373,18 +1736,18 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Tipo de Entrada:</label>
+                        <label for="bh-tipo">Tipo de Entrada:</label>
                         <select id="bh-tipo" onchange="calcBoletas()">
                             <option value="liquido" selected>Tengo el monto Líquido a transferir (en mano)</option>
                             <option value="bruto">Tengo el monto Bruto pactado (total boleta)</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Monto ($):</label>
+                        <label for="bh-monto">Monto ($):</label>
                         <input type="number" id="bh-monto" value="500000" step="25000" oninput="calcBoletas()">
                     </div>
                     <div class="tool-field">
-                        <label>Año Tributario / Tasa Legal:</label>
+                        <label for="bh-tasa">Año Tributario / Tasa Legal:</label>
                         <select id="bh-tasa" onchange="calcBoletas()">
                             <option value="0.1525" selected>Año 2026: 15.25% (Tasa Vigente)</option>
                             <option value="0.1600">Año 2027: 16.00% (Proyección)</option>
@@ -1459,7 +1822,7 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Tipo de Impuesto o Infracción:</label>
+                        <label for="m-tipo">Tipo de Impuesto o Infracción:</label>
                         <select id="m-tipo" onchange="calcMultas()">
                             <option value="f29" selected>IVA F29 fuera de plazo (Art. 97 N°11 - Impuesto de Retención)</option>
                             <option value="renta">Renta F22 fuera de plazo (Art. 97 N°2)</option>
@@ -1467,21 +1830,21 @@
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Monto Neto Adeudado ($):</label>
+                        <label for="m-monto">Monto Neto Adeudado ($):</label>
                         <input type="number" id="m-monto" value="1200000" step="50000" oninput="calcMultas()">
                     </div>
                     <div class="tool-field">
-                        <label>Fecha de Vencimiento Legal:</label>
+                        <label for="m-venc">Fecha de Vencimiento Legal:</label>
                         <input type="date" id="m-venc" value="2026-08-20" onchange="calcMultas()">
                     </div>
                     <div class="tool-field">
-                        <label>Fecha Estimada de Pago:</label>
+                        <label for="m-pago">Fecha Estimada de Pago:</label>
                         <input type="date" id="m-pago" value="2026-10-28" onchange="calcMultas()">
                     </div>
                 </div>
 
                 <div style="background:rgba(255,255,255,0.02); padding:12px 18px; border:1px solid rgba(255,255,255,0.06); border-radius:6px; margin-bottom:18px;">
-                    <label style="display:flex; align-items:center; gap:10px; color:#cbd5e1; font-size:0.88rem; cursor:pointer;">
+                    <label for="m-fiscalizado" style="display:flex; align-items:center; gap:10px; color:#cbd5e1; font-size:0.88rem; cursor:pointer;">
                         <input type="checkbox" id="m-fiscalizado" onchange="calcMultas()">
                         Infracción notificada en fiscalización del SII (Aumenta la multa base del 10%-30% al 20%-60%)
                     </label>
@@ -1587,18 +1950,18 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Tipo de Monto Ingresado:</label>
+                        <label for="iva-tipo">Tipo de Monto Ingresado:</label>
                         <select id="iva-tipo" onchange="calcIva()">
                             <option value="neto" selected>Tengo el Monto Neto (Sin IVA)</option>
                             <option value="total">Tengo el Monto Total (Con IVA incluido)</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Monto ($):</label>
+                        <label for="iva-monto">Monto ($):</label>
                         <input type="number" id="iva-monto" value="1000000" step="50000" oninput="calcIva()">
                     </div>
                     <div class="tool-field">
-                        <label>Impuesto Adicional (ILA o Lujo):</label>
+                        <label for="iva-ila">Impuesto Adicional (ILA o Lujo):</label>
                         <select id="iva-ila" onchange="calcIva()">
                             <option value="0" selected>Ninguno (Solo IVA general 19%)</option>
                             <option value="0.13">Bebidas analcohólicas / minerales (13%) - Cód. 27</option>
@@ -1609,7 +1972,7 @@
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Retención / Cambio de Sujeto:</label>
+                        <label for="iva-retencion">Retención / Cambio de Sujeto:</label>
                         <select id="iva-retencion" onchange="calcIva()">
                             <option value="0" selected>Ninguna</option>
                             <option value="0.05">Faenamiento de Carne (5%)</option>
@@ -1687,23 +2050,23 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Tipo de Combustible:</label>
+                        <label for="c-tipo">Tipo de Combustible:</label>
                         <select id="c-tipo" onchange="calcCombustibles()">
                             <option value="diesel" selected>Petróleo Diésel (Base 1.5 UTM/m³ - Cód. 28)</option>
                             <option value="gasolina">Gasolina 93/97 (Base 6.0 UTM/m³ - Cód. 35)</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Litros Facturados:</label>
+                        <label for="c-litros">Litros Facturados:</label>
                         <input type="number" id="c-litros" value="5000" step="500" oninput="calcCombustibles()">
                     </div>
                     <div class="tool-field">
-                        <label>Componente Variable MEPCO semanal (UTM/m³):</label>
+                        <label for="c-mepco">Componente Variable MEPCO semanal (UTM/m³):</label>
                         <input type="number" id="c-mepco" value="-0.45" step="0.05" oninput="calcCombustibles()">
                         <small style="color:var(--text-muted); font-size:0.75rem;">Valor publicado semanalmente por el SII (puede ser negativo).</small>
                     </div>
                     <div class="tool-field">
-                        <label>Tramo Facturación Empresa de Transporte (Ley 19.764):</label>
+                        <label for="c-tramo">Tramo Facturación Empresa de Transporte (Ley 19.764):</label>
                         <select id="c-tramo" onchange="calcCombustibles()">
                             <option value="0.80" selected>Hasta 15.000 UF anuales (Recupera 80%)</option>
                             <option value="0.70">15.000 a 30.000 UF (Recupera 70%)</option>
@@ -1779,26 +2142,26 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Nombre del Activo / Equipo:</label>
+                        <label for="af-nombre">Nombre del Activo / Equipo:</label>
                         <input type="text" id="af-nombre" value="Servidor de Cómputo & Red" placeholder="Ej: Maquinaria, Camión...">
                     </div>
                     <div class="tool-field">
-                        <label>Régimen Tributario de la Empresa:</label>
+                        <label for="af-regimen">Régimen Tributario de la Empresa:</label>
                         <select id="af-regimen" onchange="calcActivoFijo()">
                             <option value="14d" selected>Régimen Pro Pyme General / Transparente (14D N°3 o N°8)</option>
                             <option value="14a">Régimen General Semi-Integrado (14A)</option>
                         </select>
                     </div>
                     <div class="tool-field">
-                        <label>Valor de Adquisición Neto ($):</label>
+                        <label for="af-monto">Valor de Adquisición Neto ($):</label>
                         <input type="number" id="af-monto" value="12000000" step="500000" oninput="calcActivoFijo()">
                     </div>
                     <div class="tool-field">
-                        <label>Vida Útil Normal (según tabla SII en años):</label>
+                        <label for="af-vida">Vida Útil Normal (según tabla SII en años):</label>
                         <input type="number" id="af-vida" value="6" min="1" max="50" oninput="calcActivoFijo()">
                     </div>
                     <div class="tool-field">
-                        <label>Condición del Bien:</label>
+                        <label for="af-condicion">Condición del Bien:</label>
                         <select id="af-condicion" onchange="calcActivoFijo()">
                             <option value="nuevo" selected>Nuevo (Aplica beneficio Art. 33 Bis)</option>
                             <option value="usado">Usado</option>
@@ -1884,20 +2247,20 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Costos Fijos Mensuales ($):</label>
+                        <label for="r-fijos">Costos Fijos Mensuales ($):</label>
                         <input type="number" id="r-fijos" value="3500000" step="200000" oninput="calcRentabilidad()">
                         <small style="color:var(--text-muted); font-size:0.75rem;">Sueldos equipo, arriendo, software Nubox/Defontana, luz/net.</small>
                     </div>
                     <div class="tool-field">
-                        <label>Cantidad de Clientes Recurrentes Activos:</label>
+                        <label for="r-clientes">Cantidad de Clientes Recurrentes Activos:</label>
                         <input type="number" id="r-clientes" value="35" min="1" max="500" oninput="calcRentabilidad()">
                     </div>
                     <div class="tool-field">
-                        <label>Honorario Promedio Mensual por Cliente ($):</label>
+                        <label for="r-ticket">Honorario Promedio Mensual por Cliente ($):</label>
                         <input type="number" id="r-ticket" value="160000" step="10000" oninput="calcRentabilidad()">
                     </div>
                     <div class="tool-field">
-                        <label>Costo Variable Directo por Cliente ($):</label>
+                        <label for="r-variable">Costo Variable Directo por Cliente ($):</label>
                         <input type="number" id="r-variable" value="25000" step="5000" oninput="calcRentabilidad()">
                         <small style="color:var(--text-muted); font-size:0.75rem;">Licencias por RUT, HH dedicadas por cliente.</small>
                     </div>
@@ -1973,19 +2336,19 @@
 
                 <div class="tool-form-grid">
                     <div class="tool-field">
-                        <label>Nombre de tu Estudio / Contador:</label>
+                        <label for="q-emisor">Nombre de tu Estudio / Contador:</label>
                         <input type="text" id="q-emisor" value="Asesorías & Consultoría Contable SpA" oninput="renderQuotePreview()">
                     </div>
                     <div class="tool-field">
-                        <label>RUT y Teléfono de Contacto:</label>
+                        <label for="q-contacto">RUT y Teléfono de Contacto:</label>
                         <input type="text" id="q-contacto" value="77.123.456-K · +56 9 7426 3408" oninput="renderQuotePreview()">
                     </div>
                     <div class="tool-field">
-                        <label>Nombre del Cliente / Empresa Prospecto:</label>
+                        <label for="q-cliente">Nombre del Cliente / Empresa Prospecto:</label>
                         <input type="text" id="q-cliente" value="Transportes & Servicios del Norte SpA" oninput="renderQuotePreview()">
                     </div>
                     <div class="tool-field">
-                        <label>Moneda:</label>
+                        <label for="q-moneda">Moneda:</label>
                         <select id="q-moneda" onchange="renderQuotePreview()">
                             <option value="CLP" selected>Pesos Chilenos ($ CLP)</option>
                             <option value="UF">Unidades de Fomento (UF)</option>
@@ -2079,6 +2442,162 @@
                 if (elTotal) elTotal.textContent = '$270.000 / mes';
             }
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('tool-lead-form');
+            const submitBtn = document.getElementById('tool-lead-submit');
+            const fallbackBox = document.getElementById('form-fallback-tools');
+            const successBox = document.getElementById('tool-lead-success');
+            const folioEl = document.getElementById('tool-lead-folio');
+            const waLink = document.getElementById('tool-lead-wa');
+            const bookingLink = successBox ? successBox.querySelector('[data-booking-cta]') : null;
+
+            if (!form || !submitBtn) return;
+
+            const originalBtnNodes = Array.from(submitBtn.childNodes).map(function (node) {
+                return node.cloneNode(true);
+            });
+
+            function setButtonLoading() {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '';
+                const labelSpan = document.createElement('span');
+                labelSpan.textContent = 'Enviando solicitud...';
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-spinner fa-spin';
+                icon.setAttribute('aria-hidden', 'true');
+                submitBtn.appendChild(labelSpan);
+                submitBtn.appendChild(document.createTextNode(' '));
+                submitBtn.appendChild(icon);
+            }
+
+            function restoreButton() {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '';
+                originalBtnNodes.forEach(function (node) {
+                    submitBtn.appendChild(node.cloneNode(true));
+                });
+            }
+
+            function getActiveToolContext() {
+                const activeTab = document.querySelector('.switcher-tab.active');
+                return activeTab ? activeTab.textContent.replace(/\s+/g, ' ').trim() : 'Herramientas Gratuitas';
+            }
+
+            function buildFallbackResult(data, err) {
+                if (window.EfiLeadCapture && typeof window.EfiLeadCapture.buildLeadSummary === 'function') {
+                    const summary = window.EfiLeadCapture.buildLeadSummary(data);
+                    return {
+                        ok: false,
+                        error: err && err.message ? err.message : 'Error de conexión',
+                        waUrl: window.EfiLeadCapture.buildWhatsAppUrl(summary),
+                        mailtoUrl: window.EfiLeadCapture.buildMailtoUrl('Solicitud de diagnóstico - Efinnovation', summary)
+                    };
+                }
+                const msg = [
+                    'Hola Franco (Efinnovation), consulto desde Herramientas Gratuitas:',
+                    '• Herramienta: ' + data.tool_context,
+                    '• Nombre: ' + data.name,
+                    '• Correo: ' + data.email,
+                    '• Teléfono: ' + data.phone,
+                    data.message ? '• Proceso o ERP: ' + data.message : ''
+                ].filter(Boolean).join('\n');
+                return {
+                    ok: false,
+                    error: err && err.message ? err.message : 'Error de conexión',
+                    waUrl: 'https://wa.me/56974263408?text=' + encodeURIComponent(msg),
+                    mailtoUrl: 'mailto:contacto@efinnovation.cl?subject=' + encodeURIComponent('Solicitud desde Herramientas - Efinnovation') + '&body=' + encodeURIComponent(msg)
+                };
+            }
+
+            function showFallback(result) {
+                if (!fallbackBox) return;
+                if (window.EfiLeadCapture && typeof window.EfiLeadCapture.renderFallbackError === 'function') {
+                    window.EfiLeadCapture.renderFallbackError(fallbackBox, result);
+                } else {
+                    fallbackBox.textContent = '';
+                    const msg = document.createElement('p');
+                    msg.style.margin = '0 0 10px 0';
+                    msg.textContent = 'No pudimos registrar tu solicitud automáticamente. Escríbenos directo por WhatsApp o a contacto@efinnovation.cl.';
+                    const anchor = document.createElement('a');
+                    anchor.href = (result && result.waUrl) ? result.waUrl : 'https://wa.me/56974263408';
+                    anchor.target = '_blank';
+                    anchor.rel = 'noopener noreferrer';
+                    anchor.className = 'btn-expert-wa';
+                    anchor.textContent = 'Enviar por WhatsApp';
+                    fallbackBox.appendChild(msg);
+                    fallbackBox.appendChild(anchor);
+                    fallbackBox.removeAttribute('hidden');
+                    fallbackBox.classList.add('visible');
+                }
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                if (fallbackBox) {
+                    fallbackBox.classList.remove('visible');
+                    fallbackBox.textContent = '';
+                }
+
+                const nameVal = (document.getElementById('tool-lead-name')?.value || '').trim();
+                const emailVal = (document.getElementById('tool-lead-email')?.value || '').trim();
+                const phoneVal = (document.getElementById('tool-lead-phone')?.value || '').trim();
+                const processVal = (document.getElementById('tool-lead-process')?.value || '').trim();
+                const toolContext = getActiveToolContext();
+
+                const payload = {
+                    name: nameVal,
+                    email: emailVal,
+                    phone: phoneVal,
+                    message: processVal,
+                    source: 'Herramientas Gratuitas',
+                    form_id: 'tool-lead-form',
+                    form_name: 'Herramientas Contables Gratis',
+                    tool_context: toolContext
+                };
+
+                setButtonLoading();
+
+                try {
+                    if (!window.EfiLeadCapture || typeof window.EfiLeadCapture.submitLead !== 'function') {
+                        throw new Error('EfiLeadCapture no disponible');
+                    }
+
+                    const res = await window.EfiLeadCapture.submitLead(payload);
+                    if (res && res.ok) {
+                        if (folioEl) {
+                            folioEl.textContent = res.folio ? String(res.folio) : 'EFI-TOOLS';
+                        }
+                        if (waLink) {
+                            if (res.waUrl && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(res.waUrl)) {
+                                waLink.href = res.waUrl;
+                                waLink.hidden = false;
+                            } else {
+                                waLink.hidden = true;
+                            }
+                        }
+                        if (window.EfiLeadCapture && typeof window.EfiLeadCapture.hydrateBookingButtons === 'function') {
+                            window.EfiLeadCapture.hydrateBookingButtons();
+                        }
+                        if (bookingLink && res.bookingUrl && /^https?:\/\//i.test(res.bookingUrl)) {
+                            bookingLink.href = res.bookingUrl;
+                            bookingLink.hidden = false;
+                        }
+                        form.hidden = true;
+                        if (successBox) {
+                            successBox.hidden = false;
+                        }
+                    } else {
+                        restoreButton();
+                        showFallback(res || buildFallbackResult(payload));
+                    }
+                } catch (err) {
+                    restoreButton();
+                    showFallback(buildFallbackResult(payload, err));
+                }
+            });
+        });
     </script>
 </body>
 

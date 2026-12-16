@@ -44,10 +44,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Lead Form Submission (Direct WhatsApp + Analytics Conversion without n8n webhook dependency)
+    // 3. Lead Form Submission (Backend Webhook + Fallback Channels via EfiLeadCapture)
     const initLeadForm = () => {
         const form = document.getElementById('auditoria-form');
         const statusDiv = document.getElementById('form-status');
+        const fallbackDiv = document.getElementById('form-fallback-home');
         const phoneInput = document.getElementById('diag-phone');
 
         if (!form) return;
@@ -103,12 +104,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const submitBtn = form.querySelector('button[type="submit"]');
 
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+            if (statusDiv) {
+                statusDiv.classList.remove('success', 'error');
+                statusDiv.textContent = '';
+                statusDiv.style.display = 'none';
+            }
+            if (fallbackDiv) {
+                fallbackDiv.classList.remove('visible');
+                while (fallbackDiv.firstChild) {
+                    fallbackDiv.removeChild(fallbackDiv.firstChild);
+                }
+            }
 
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span>Procesando solicitud...</span> <i class="fas fa-spinner fa-spin"></i>';
+                submitBtn.innerHTML = '<span>Enviando solicitud...</span> <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
             }
 
             const formData = new FormData(form);
@@ -116,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const painSelect = document.getElementById('diag-pain');
             const industrySelect = document.getElementById('diag-industry');
+            const scheduleSelect = document.getElementById('diag-schedule');
 
             const painLabel = data.pain === 'otro'
                 ? (data.pain_custom || 'Otro')
@@ -125,48 +141,79 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? (data.industry_custom || 'Otro')
                 : (industrySelect && industrySelect.options[industrySelect.selectedIndex] ? industrySelect.options[industrySelect.selectedIndex].text : (data.industry || 'No especificado'));
 
+            let schedulePreference = '';
+            if (scheduleSelect && scheduleSelect.selectedIndex >= 0) {
+                const selectedSchedule = scheduleSelect.options[scheduleSelect.selectedIndex];
+                if (selectedSchedule && selectedSchedule.value) {
+                    schedulePreference = (selectedSchedule.text || selectedSchedule.value).trim();
+                }
+            } else if (data.schedule_preference) {
+                schedulePreference = String(data.schedule_preference).trim();
+            }
+
             let fullPhone = data.phone || '';
             if (iti && typeof iti.getNumber === 'function') {
                 const formatted = iti.getNumber();
                 if (formatted) fullPhone = formatted;
             }
 
-            // Build structured message for WhatsApp & Gracias page
-            const waText = encodeURIComponent(
-                `Hola Franco (Efinnovation), solicito un diagnóstico inicial:\n\n` +
-                `• Nombre: ${data.name || ''}\n` +
-                `${data.company ? '• Empresa/Cargo: ' + data.company + '\n' : ''}` +
-                `• Correo: ${data.email || ''}\n` +
-                `• Teléfono: ${fullPhone}\n` +
-                `• Prioridad: ${painLabel}\n` +
-                `• Tamaño/Rubro: ${industryLabel}` +
-                `${data.message ? '\n• Detalle: ' + data.message : ''}`
-            );
-            const waUrl = `https://wa.me/56974263408?text=${waText}`;
+            const payload = {
+                name: (data.name || '').trim(),
+                company: (data.company || '').trim(),
+                email: (data.email || '').trim(),
+                phone: String(fullPhone).trim(),
+                pain: String(painLabel).trim(),
+                industry: String(industryLabel).trim(),
+                schedule_preference: schedulePreference,
+                message: (data.message || '').trim(),
+                source: 'Home - Diagnóstico Inicial',
+                form_id: 'auditoria-form',
+                form_name: 'Diagnóstico Inicial B2B',
+                event_category: 'diagnostic_form',
+                event_label: data.pain || 'general'
+            };
 
+            let res;
             try {
-                sessionStorage.setItem('efi_last_wa_url', waUrl);
-            } catch (_) {}
+                if (!window.EfiLeadCapture || typeof window.EfiLeadCapture.submitLead !== 'function') {
+                    throw new Error('Módulo de captura no disponible.');
+                }
+                res = await window.EfiLeadCapture.submitLead(payload);
+            } catch (err) {
+                res = {
+                    ok: false,
+                    error: (err && err.message) ? err.message : 'Error de conexión al enviar la solicitud.'
+                };
+            }
 
-            // Push confirmed lead event to GTM DataLayer
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-                'event': 'generate_lead',
-                'event_category': 'diagnostic_form',
-                'form_id': 'auditoria-form',
-                'event_label': data.pain || 'general'
-            });
+            if (res && res.ok) {
+                if (statusDiv) {
+                    statusDiv.textContent = `¡Solicitud registrada! Folio ${res.folio}. Redirigiendo...`;
+                    statusDiv.classList.remove('error');
+                    statusDiv.classList.add('success');
+                    statusDiv.style.display = 'block';
+                }
+                setTimeout(() => {
+                    window.location.href = '/gracias.html';
+                }, 400);
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
 
             if (statusDiv) {
-                statusDiv.textContent = '¡Solicitud preparada! Redirigiendo...';
-                statusDiv.classList.add('success');
+                statusDiv.classList.remove('success');
+                statusDiv.textContent = 'No se pudo completar el envío automático. Puedes enviarnos tu solicitud por WhatsApp o correo aquí abajo.';
+                statusDiv.classList.add('error');
                 statusDiv.style.display = 'block';
             }
 
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-            setTimeout(() => {
-                window.location.href = '/gracias.html';
-            }, 350);
+            if (window.EfiLeadCapture && typeof window.EfiLeadCapture.renderFallbackError === 'function') {
+                window.EfiLeadCapture.renderFallbackError(fallbackDiv || statusDiv, res);
+            }
         });
     };
 

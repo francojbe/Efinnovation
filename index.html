@@ -42,12 +42,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- CSS Principal -->
-    <link rel="stylesheet" href="css/style.css?v=4.1">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.1/build/css/intlTelInput.css">
 
     <!-- Custom JS -->
-    <script src="js/script.js?v=4.0" defer></script>
+    <script src="js/lead-capture.js?v=1.1" defer></script>
+    <script src="js/script.js?v=4.2" defer></script>
 
     <!-- Content Security Policy (Actualizada para permitir GTM, GA4 y Google Ads sin bloqueo) -->
     <meta http-equiv="Content-Security-Policy"
@@ -240,9 +241,9 @@
                         <span class="badge-corp">
                             <i class="fas fa-shield-halved"></i> Ingeniería, Automatización e IA en Chile
                         </span>
-                        <h1>Ayudamos a tu empresa a ahorrar horas de trabajo manual e incorporar <span style="color: var(--accent);">Inteligencia Artificial</span> de forma práctica y segura.</h1>
+                        <h1>Automatizamos tu operación entre <span style="color: var(--accent);">WhatsApp, SII y ERP</span></h1>
                         <p class="hero-lead">
-                            Desde automatizar procesos entre tus herramientas actuales y desplegar asistentes de IA, hasta desarrollar aplicaciones web a medida o capacitar a tu equipo. Proyectos diseñados e implementados directamente por un <strong>Ingeniero en Informática y Magíster en Seguridad de la Información</strong>.
+                            Conectamos tus planillas, correos, DTE y canales de venta sin cambiar tus sistemas actuales. Trabajas directo con <a href="liderazgo.html" class="hero-founder-link"><strong>Franco Blanco</strong></a>, Ingeniero en Informática y Magíster en Seguridad de la Información.
                         </p>
 
                         <div class="hero-cta-group">
@@ -255,6 +256,14 @@
                                 <i class="fab fa-whatsapp"></i>
                                 <span>Conversar por WhatsApp</span>
                             </a>
+                        </div>
+
+                        <div class="hero-founder-card">
+                            <img src="assets/img/founder-franco.webp" alt="Franco Blanco — Fundador de Efinnovation" width="52" height="52" loading="eager" decoding="async">
+                            <div class="hero-founder-info">
+                                <span class="hero-founder-name">Franco Blanco · Ing. en Informática y Magíster en Seguridad de la Información</span>
+                                <a href="liderazgo.html" class="hero-founder-cta">Ver trayectoria y resguardo de datos →</a>
+                            </div>
                         </div>
 
                         <div class="hero-trust-note">
@@ -459,7 +468,7 @@
                                 </div>
                                 <div class="flow-kpi-badge">
                                     <span>Tiempo de Respuesta:</span>
-                                    <strong>&lt; 3 Segundos</strong>
+                                    <strong>Respuestas en segundos</strong>
                                 </div>
                             </div>
                         </div>
@@ -510,7 +519,7 @@
                                 </div>
                                 <div class="flow-kpi-badge">
                                     <span>Control de Errores:</span>
-                                    <strong>100% Trazabilidad Sin Tipeo</strong>
+                                    <strong>Trazabilidad con validación humana</strong>
                                 </div>
                             </div>
                         </div>
@@ -561,7 +570,7 @@
                                 </div>
                                 <div class="flow-kpi-badge">
                                     <span>Costo de Licenciamiento:</span>
-                                    <strong>$0 USD por Usuario / Mes</strong>
+                                    <strong>Sin licencias por usuario (solo tu VPS/API)</strong>
                                 </div>
                             </div>
                         </div>
@@ -721,12 +730,41 @@
             <section id="escenarios" class="section-block section-open">
                 <div class="section-header">
                     <span class="eyebrow"><i class="fas fa-laptop-code"></i> Aplicaciones Prácticas</span>
-                    <h2 class="section-title">Ejemplos concretos de qué podemos construir o automatizar</h2>
+                    <h2 class="section-title">Arquitecturas que implementamos en empresas chilenas</h2>
                     <p class="section-subtitle">
                         Escenarios representativos de arquitectura e implementación que aplicamos según las necesidades de cada empresa.
                     </p>
                 </div>
 
+                <div class="live-proof-banner">
+                    <div class="live-proof-header">
+                        <span class="eyebrow security"><i class="fas fa-flask"></i> Ingeniería verificable en vivo</span>
+                        <h3>Prueba nuestra ingeniería hoy, gratis y sin registro</h3>
+                        <p>Herramientas en producción que se ejecutan 100% locales en tu navegador (arquitectura Zero-Knowledge), sin subir datos de tu empresa.</p>
+                    </div>
+                    <div class="live-proof-grid">
+                        <a href="lre-dt.html" class="live-proof-card">
+                            <div class="live-proof-card-top">
+                                <span class="live-proof-badge"><i class="fas fa-file-csv"></i> Zero-Knowledge · Local</span>
+                                <span class="live-proof-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                            </div>
+                            <h4>Validador LRE DT (147 columnas)</h4>
+                            <p>Validación de RUT, cuadratura de haberes/descuentos y exportación CSV oficial Mi DT local en tu navegador (Zero-Knowledge).</p>
+                            <span class="live-proof-cta">Abrir Validador LRE DT →</span>
+                        </a>
+                        <a href="herramientas.html" class="live-proof-card">
+                            <div class="live-proof-card-top">
+                                <span class="live-proof-badge"><i class="fas fa-calculator"></i> Normativa Chile 2026</span>
+                                <span class="live-proof-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                            </div>
+                            <h4>Suite de 9 Calculadoras Chile 2026</h4>
+                            <p>Simulador de sueldos Ley 40 Horas, reliquidación Art. 45/46 LIR, BHE 15,25% y multas Ley 21.713.</p>
+                            <span class="live-proof-cta">Explorar las 9 Calculadoras →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Slot listo para anteponer Caso de Estudio Real autorizado o Video Demo 45s de Franco -->
                 <div class="scenarios-grid">
                     <!-- Escenario 1 -->
                     <article class="scenario-card">
@@ -832,10 +870,18 @@
                         <span class="eyebrow"><i class="fas fa-comments"></i> Siguiente Paso</span>
                         <h2 class="section-title">Conversemos sobre tu operación</h2>
                         <p class="section-subtitle" style="margin-bottom: 20px;">
-                            Cuéntanos qué proceso quieres optimizar, qué sistema necesitas construir o en qué área buscas incorporar IA. Evaluaremos tu caso y te responderemos en <strong>menos de 24 horas hábiles</strong> para coordinar una sesión breve de diagnóstico (20–30 minutos) sin costo.
+                            Cuéntame qué proceso te quita más horas esta semana y qué programas usa tu equipo hoy. Lo reviso personalmente y te respondo en <strong>menos de 24 horas hábiles</strong> para coordinar una sesión de diagnóstico de 20–30 minutos sin costo.
                         </p>
 
                         <div class="contact-channels">
+                            <a href="#diagnostico" class="channel-card" data-booking-cta hidden target="_blank" rel="noopener noreferrer">
+                                <div class="channel-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div class="channel-info">
+                                    <strong>Agendar videollamada directa (20–30 min)</strong>
+                                    <span>Elige día y hora en el calendario para revisar tu caso con Franco.</span>
+                                </div>
+                            </a>
+
                             <a href="https://wa.me/56974263408?text=Hola%20Efinnovation%2C%20me%20gustar%C3%ADa%20coordinar%20una%20conversaci%C3%B3n%20de%20diagn%C3%B3stico."
                                 target="_blank" rel="noopener noreferrer" class="channel-card" data-cta-location="contact_section_whatsapp">
                                 <div class="channel-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
@@ -927,6 +973,17 @@
                             </div>
 
                             <div class="form-group">
+                                <label for="diag-schedule">¿Cómo prefieres coordinar? (Opcional)</label>
+                                <select id="diag-schedule" name="schedule_preference">
+                                    <option value="Cualquier horario / Por definir">Cualquier horario / Por definir</option>
+                                    <option value="Videollamada en la mañana (09:00 – 12:30)">Videollamada en la mañana (09:00 – 12:30)</option>
+                                    <option value="Videollamada en la tarde (14:30 – 18:00)">Videollamada en la tarde (14:30 – 18:00)</option>
+                                    <option value="Prefiero primero respuesta por correo">Prefiero primero respuesta por correo</option>
+                                    <option value="Prefiero coordinar por WhatsApp">Prefiero coordinar por WhatsApp</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
                                 <label for="diag-message">Contexto breve (Opcional)</label>
                                 <textarea id="diag-message" name="message" rows="3" placeholder="Ej: Queremos automatizar el cruce de órdenes y facturas, o necesitamos un sistema interno para nuestro equipo..."></textarea>
                             </div>
@@ -942,6 +999,7 @@
                             </p>
 
                             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                            <div id="form-fallback-home" class="form-error-box" role="alert"></div>
                         </form>
                     </div>
                 </div>

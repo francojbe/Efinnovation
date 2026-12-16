@@ -21,9 +21,12 @@
     <link rel="canonical" href="https://efinnovation.cl/lre-dt.html">
 
     <!-- CSS & Fonts -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/img/hero-logo.png">
+
+    <!-- Lead Capture Module -->
+    <script src="js/lead-capture.js?v=1.1" defer></script>
 
     <!-- SheetJS CDN para procesamiento local de Excel en el navegador -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -160,6 +163,25 @@
         .file-dropzone.dragover {
             border-color: var(--accent);
             background: rgba(14, 165, 233, 0.08);
+        }
+
+        .file-dropzone:focus-visible {
+            outline: 2px solid var(--accent, #38BDF8);
+            outline-offset: 3px;
+            border-color: var(--accent, #38BDF8);
+            background: rgba(14, 165, 233, 0.12);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .file-dropzone i {
@@ -326,16 +348,28 @@
             box-shadow: none;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         .expert-support-cta {
             background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(11, 15, 23, 0.95));
             border: 1px solid rgba(56, 189, 248, 0.25);
             border-radius: var(--radius-md);
             padding: 32px;
             display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 24px;
+            margin-top: 40px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .expert-support-top {
+            display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
-            margin-top: 40px;
         }
 
         .expert-support-info h3 {
@@ -361,13 +395,249 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             white-space: nowrap;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            flex-shrink: 0;
         }
 
         .btn-expert-wa:hover {
             opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .expert-support-cta .tool-lead-card {
+            background: rgba(11, 15, 23, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            margin: 0;
+            width: 100%;
+            box-shadow: none;
+        }
+
+        .expert-support-cta .tool-lead-header {
+            margin-bottom: 18px;
+        }
+
+        .expert-support-cta .tool-lead-header h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .expert-support-cta .tool-lead-header h4 i {
+            color: var(--accent, #38BDF8);
+        }
+
+        .expert-support-cta .tool-lead-header p {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .inline-lead-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inline-lead-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .inline-lead-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .inline-lead-field label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .inline-lead-field input {
+            width: 100%;
+            padding: 11px 14px;
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .inline-lead-field input::placeholder {
+            color: #64748b;
+        }
+
+        .inline-lead-field input:focus {
+            outline: none;
+            border-color: var(--accent, #38BDF8);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        .inline-lead-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-inline-submit {
+            background: var(--corporate-blue, #0284C7);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-inline-submit:hover:not(:disabled) {
+            background: var(--corporate-blue-hover, #0369A1);
+            transform: translateY(-1px);
+        }
+
+        .btn-inline-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-inline-booking {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-inline-booking:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--accent, #38BDF8);
+        }
+
+        .inline-lead-privacy {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .inline-lead-privacy i {
+            color: var(--security-green, #10B981);
+            margin-right: 4px;
+        }
+
+        .inline-lead-privacy a {
+            color: var(--accent, #38BDF8);
+            text-decoration: underline;
+        }
+
+        .form-error-box {
+            display: none;
+            margin-top: 4px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.42);
+            color: #f8fafc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .form-error-box.visible {
+            display: block;
+        }
+
+        .form-error-box .form-fallback-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .inline-lead-success {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inline-lead-success .inline-lead-actions {
+            justify-content: flex-start;
+        }
+
+        .inline-lead-success .inline-lead-actions a {
+            margin-top: 14px;
+        }
+
+        .inline-success-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .inline-success-head > i {
+            color: var(--security-green, #10B981);
+            font-size: 1.4rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .inline-success-head strong {
+            display: block;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .inline-success-folio {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .inline-success-folio code {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent, #38BDF8);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 700;
         }
 
         @media (max-width: 768px) {
@@ -380,8 +650,25 @@
             }
 
             .expert-support-cta {
+                padding: 22px 18px;
+            }
+
+            .expert-support-top {
                 flex-direction: column;
                 text-align: center;
+            }
+
+            .inline-lead-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inline-lead-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-inline-submit {
+                width: 100%;
             }
         }
     </style>
@@ -493,12 +780,14 @@
             </div>
 
             <!-- Zona de arrastre / selector -->
-            <div class="file-dropzone" id="dropzone">
-                <i class="fas fa-cloud-arrow-up"></i>
+            <div class="file-dropzone" id="dropzone" role="button" tabindex="0"
+                aria-label="Cargar planilla Excel o CSV para validar LRE DT">
+                <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
                 <h4>Arrastra aquí tu archivo Excel o CSV</h4>
-                <p>Soporta formatos <strong>.xlsx, .xls o .csv</strong>. Haz clic para seleccionar desde tu equipo.</p>
-                <input type="file" id="file-input" accept=".xlsx, .xls, .csv" style="display: none;">
+                <p>Soporta formatos <strong>.xlsx, .xls o .csv</strong>. Haz clic o presiona Enter para seleccionar desde tu equipo.</p>
             </div>
+            <label for="file-input" class="sr-only">Seleccionar planilla Excel o CSV</label>
+            <input type="file" id="file-input" accept=".xlsx, .xls, .csv" style="display: none;">
 
             <!-- Paso 3: Diagnóstico en Vivo -->
             <div id="diagnostico-section" style="display: none; margin-top: 36px;">
@@ -599,18 +888,82 @@
 
         <!-- Banner de Contacto / Soporte Profesional -->
         <div class="expert-support-cta">
-            <div class="expert-support-info">
-                <h3>¿Necesitas automatizar procesos contables complejos o conectar tu ERP al SII?</h3>
-                <p>
-                    En Efinnovation diseñamos software privado a medida, agentes de IA sin alucinaciones y flujos en
-                    Python/n8n para estudios contables y empresas en Chile. Habla directamente con Franco Blanco
-                    (Ingeniero en Informática y Magíster en Seguridad de la Información).
-                </p>
+            <div class="expert-support-top">
+                <div class="expert-support-info">
+                    <h3>¿Necesitas automatizar procesos contables complejos o conectar tu ERP al SII?</h3>
+                    <p>
+                        En Efinnovation diseñamos software privado a medida, agentes de IA sin alucinaciones y flujos en
+                        Python/n8n para estudios contables y empresas en Chile. Habla directamente con Franco Blanco
+                        (Ingeniero en Informática y Magíster en Seguridad de la Información).
+                    </p>
+                </div>
+                <a href="https://wa.me/56974263408?text=Hola%20Franco,%20usé%20el%20validador%20LRE%20y%20me%20gustaría%20consultarte%20por%20automatizaciones%20para%20mi%20estudio%20contable."
+                    target="_blank" rel="noopener noreferrer" class="btn-expert-wa">
+                    <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
+                </a>
             </div>
-            <a href="https://wa.me/56974263408?text=Hola%20Franco,%20usé%20el%20validador%20LRE%20y%20me%20gustaría%20consultarte%20por%20automatizaciones%20para%20mi%20estudio%20contable."
-                target="_blank" rel="noopener noreferrer" class="btn-expert-wa">
-                <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
-            </a>
+
+            <div class="tool-lead-card">
+                <div class="tool-lead-header">
+                    <h4><i class="fas fa-cogs" aria-hidden="true"></i> ¿Validas nóminas y archivos LRE DT manualmente cada mes?</h4>
+                    <p>Para estudios contables y áreas de RRHH: automatizamos la generación del CSV oficial y su integración con tu ERP. Solo enviamos tus datos de contacto y la cantidad de trabajadores validados (nunca sueldos ni RUTs).</p>
+                </div>
+
+                <form id="lre-lead-form" class="inline-lead-form" method="POST">
+                    <div class="inline-lead-grid">
+                        <div class="inline-lead-field">
+                            <label for="lre-lead-name">Nombre *</label>
+                            <input type="text" id="lre-lead-name" name="name" placeholder="Ej: Rodrigo Pérez" autocomplete="name" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="lre-lead-email">Correo *</label>
+                            <input type="email" id="lre-lead-email" name="email" placeholder="nombre@estudiocontable.cl" autocomplete="email" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="lre-lead-phone">WhatsApp o teléfono *</label>
+                            <input type="tel" id="lre-lead-phone" name="phone" placeholder="+56 9 XXXX XXXX" autocomplete="tel" required>
+                        </div>
+                        <div class="inline-lead-field">
+                            <label for="lre-lead-process">Sistema de remuneraciones o ERP (Opcional)</label>
+                            <input type="text" id="lre-lead-process" name="message" placeholder="Ej: Excel propio, Softland, Buk, Nubox, Talana">
+                        </div>
+                    </div>
+
+                    <div class="inline-lead-actions">
+                        <button type="submit" class="btn-inline-submit" id="lre-lead-submit">
+                            <span>Evaluar automatización de nómina</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        <p class="inline-lead-privacy">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Zero-Knowledge: tu planilla nunca sale de tu navegador. Al enviar aceptas nuestra
+                            <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.
+                        </p>
+                    </div>
+
+                    <div id="form-fallback-lre" class="form-error-box" role="alert"></div>
+                </form>
+
+                <div id="lre-lead-success" class="inline-lead-success" role="status" aria-live="polite" hidden>
+                    <div class="inline-success-head">
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        <div>
+                            <strong>¡Solicitud registrada!</strong>
+                            <p class="inline-success-folio">
+                                Folio de seguimiento: <code id="lre-lead-folio"></code>. Te responderemos en menos de 24 horas hábiles sin afectar tu validación actual.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="inline-lead-actions">
+                        <a id="lre-lead-wa" href="https://wa.me/56974263408" target="_blank" rel="noopener noreferrer" class="btn-expert-wa" hidden>
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Continuar por WhatsApp
+                        </a>
+                        <a href="https://calendly.com/franco-blanco-efinnovation/30min" data-booking-cta hidden target="_blank" rel="noopener noreferrer" class="btn-inline-booking">
+                            <i class="fas fa-calendar-check" aria-hidden="true"></i> Agendar videollamada (30 min)
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -754,6 +1107,12 @@
 
             // Drag and drop events
             dropzone.addEventListener('click', function () { fileInput.click(); });
+            dropzone.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInput.click();
+                }
+            });
             dropzone.addEventListener('dragover', function (e) {
                 e.preventDefault();
                 dropzone.classList.add('dragover');
@@ -1089,6 +1448,172 @@
                     });
                 }
             });
+
+            function initLreLeadForm() {
+                var form = document.getElementById('lre-lead-form');
+                var submitBtn = document.getElementById('lre-lead-submit');
+                var fallbackBox = document.getElementById('form-fallback-lre');
+                var successBox = document.getElementById('lre-lead-success');
+                var folioEl = document.getElementById('lre-lead-folio');
+                var waLink = document.getElementById('lre-lead-wa');
+                var bookingLink = successBox ? successBox.querySelector('[data-booking-cta]') : null;
+
+                if (!form || !submitBtn) return;
+
+                var originalBtnNodes = Array.prototype.map.call(submitBtn.childNodes, function (node) {
+                    return node.cloneNode(true);
+                });
+
+                function setButtonLoading() {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = '';
+                    var labelSpan = document.createElement('span');
+                    labelSpan.textContent = 'Enviando solicitud...';
+                    var icon = document.createElement('i');
+                    icon.className = 'fas fa-spinner fa-spin';
+                    icon.setAttribute('aria-hidden', 'true');
+                    submitBtn.appendChild(labelSpan);
+                    submitBtn.appendChild(document.createTextNode(' '));
+                    submitBtn.appendChild(icon);
+                }
+
+                function restoreButton() {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '';
+                    originalBtnNodes.forEach(function (node) {
+                        submitBtn.appendChild(node.cloneNode(true));
+                    });
+                }
+
+                function buildFallbackResult(data, err) {
+                    if (window.EfiLeadCapture && typeof window.EfiLeadCapture.buildLeadSummary === 'function') {
+                        var summary = window.EfiLeadCapture.buildLeadSummary(data);
+                        return {
+                            ok: false,
+                            error: err && err.message ? err.message : 'Error de conexión',
+                            waUrl: window.EfiLeadCapture.buildWhatsAppUrl(summary),
+                            mailtoUrl: window.EfiLeadCapture.buildMailtoUrl('Solicitud de diagnóstico - Efinnovation', summary)
+                        };
+                    }
+                    var msg = [
+                        'Hola Franco (Efinnovation), consulto desde Validador LRE DT:',
+                        '• Contexto: ' + data.tool_context,
+                        '• Nombre: ' + data.name,
+                        '• Correo: ' + data.email,
+                        '• Teléfono: ' + data.phone,
+                        data.message ? '• Sistema actual: ' + data.message : ''
+                    ].filter(Boolean).join('\n');
+                    return {
+                        ok: false,
+                        error: err && err.message ? err.message : 'Error de conexión',
+                        waUrl: 'https://wa.me/56974263408?text=' + encodeURIComponent(msg),
+                        mailtoUrl: 'mailto:contacto@efinnovation.cl?subject=' + encodeURIComponent('Solicitud desde Validador LRE DT - Efinnovation') + '&body=' + encodeURIComponent(msg)
+                    };
+                }
+
+                function showFallback(result) {
+                    if (!fallbackBox) return;
+                    if (window.EfiLeadCapture && typeof window.EfiLeadCapture.renderFallbackError === 'function') {
+                        window.EfiLeadCapture.renderFallbackError(fallbackBox, result);
+                    } else {
+                        fallbackBox.textContent = '';
+                        var msg = document.createElement('p');
+                        msg.style.margin = '0 0 10px 0';
+                        msg.textContent = 'No pudimos registrar tu solicitud automáticamente. Escríbenos directo por WhatsApp o a contacto@efinnovation.cl.';
+                        var anchor = document.createElement('a');
+                        anchor.href = (result && result.waUrl) ? result.waUrl : 'https://wa.me/56974263408';
+                        anchor.target = '_blank';
+                        anchor.rel = 'noopener noreferrer';
+                        anchor.className = 'btn-expert-wa';
+                        anchor.textContent = 'Enviar por WhatsApp';
+                        fallbackBox.appendChild(msg);
+                        fallbackBox.appendChild(anchor);
+                        fallbackBox.removeAttribute('hidden');
+                        fallbackBox.classList.add('visible');
+                    }
+                }
+
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    if (fallbackBox) {
+                        fallbackBox.classList.remove('visible');
+                        fallbackBox.textContent = '';
+                    }
+
+                    var nameInput = document.getElementById('lre-lead-name');
+                    var emailInput = document.getElementById('lre-lead-email');
+                    var phoneInput = document.getElementById('lre-lead-phone');
+                    var processInput = document.getElementById('lre-lead-process');
+
+                    var nameVal = (nameInput ? nameInput.value : '').trim();
+                    var emailVal = (emailInput ? emailInput.value : '').trim();
+                    var phoneVal = (phoneInput ? phoneInput.value : '').trim();
+                    var processVal = (processInput ? processInput.value : '').trim();
+
+                    // Solo conteo de trabajadores; NUNCA sueldos ni RUTs
+                    var toolContext = parsedRows.length > 0
+                        ? 'Trabajadores cargados: ' + parsedRows.length
+                        : 'Sin planilla cargada';
+
+                    var payload = {
+                        name: nameVal,
+                        email: emailVal,
+                        phone: phoneVal,
+                        message: processVal,
+                        source: 'Validador LRE DT',
+                        form_id: 'lre-lead-form',
+                        form_name: 'Validador LRE DT',
+                        tool_context: toolContext
+                    };
+
+                    setButtonLoading();
+
+                    try {
+                        if (!window.EfiLeadCapture || typeof window.EfiLeadCapture.submitLead !== 'function') {
+                            throw new Error('EfiLeadCapture no disponible');
+                        }
+
+                        var res = await window.EfiLeadCapture.submitLead(payload);
+                        if (res && res.ok) {
+                            if (folioEl) {
+                                folioEl.textContent = res.folio ? String(res.folio) : 'EFI-LRE';
+                            }
+                            if (waLink) {
+                                if (res.waUrl && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(res.waUrl)) {
+                                    waLink.href = res.waUrl;
+                                    waLink.hidden = false;
+                                } else {
+                                    waLink.hidden = true;
+                                }
+                            }
+                            if (window.EfiLeadCapture && typeof window.EfiLeadCapture.hydrateBookingButtons === 'function') {
+                                window.EfiLeadCapture.hydrateBookingButtons();
+                            }
+                            if (bookingLink && res.bookingUrl && /^https?:\/\//i.test(res.bookingUrl)) {
+                                bookingLink.href = res.bookingUrl;
+                                bookingLink.hidden = false;
+                            }
+                            form.hidden = true;
+                            if (successBox) {
+                                successBox.hidden = false;
+                            }
+                        } else {
+                            restoreButton();
+                            showFallback(res || buildFallbackResult(payload));
+                        }
+                    } catch (err) {
+                        restoreButton();
+                        showFallback(buildFallbackResult(payload, err));
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initLreLeadForm);
+            } else {
+                initLreLeadForm();
+            }
 
             updateFilename();
         })();
