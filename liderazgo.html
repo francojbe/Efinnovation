@@ -17,30 +17,48 @@
 
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
 
-    <!-- Fonts & Icons -->
+    <!-- Fonts & Icons (no bloqueantes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=4.3">
 
     <!-- Schema.org Person & Organization -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://efinnovation.cl/liderazgo.html#franco-blanco",
       "name": "Franco Blanco",
       "jobTitle": "Director Técnico y Fundador",
       "worksFor": {
         "@type": "Organization",
-        "name": "Efinnovation",
+        "@id": "https://efinnovation.cl/#organization",
+        "name": "Efinnovation SpA",
         "url": "https://efinnovation.cl"
       },
-      "alumniOf": [
-        "Ingeniería en Informática",
-        "Magíster en Seguridad de la Información"
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Ingeniería en Informática"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Magíster en Seguridad de la Información"
+        }
+      ],
+      "knowsAbout": [
+        "Automatización de procesos (n8n, Python)",
+        "Agentes de Inteligencia Artificial (RAG)",
+        "Seguridad de la Información",
+        "Desarrollo de software a medida"
       ],
       "sameAs": [
         "https://www.linkedin.com/in/francojbe/"
@@ -63,12 +81,10 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="index.html#inicio">Inicio</a></li>
                 <li><a href="index.html#servicios">Servicios</a></li>
-                <li><a href="index.html#segmentos">Empresas</a></li>
-                <li><a href="index.html#metodologia">Cómo trabajamos</a></li>
-                <li><a href="liderazgo.html" class="active">Liderazgo y Seguridad</a></li>
-                <li><a href="preguntas.html">Preguntas</a></li>
+                <li><a href="index.html#metodologia">Método</a></li>
+                <li><a href="liderazgo.html" class="active">Liderazgo</a></li>
+                <li><a href="herramientas.html" style="color: var(--accent); font-weight: 700;">Herramientas</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="index.html#diagnostico" class="nav-cta-btn">Solicitar diagnóstico</a></li>
             </ul>

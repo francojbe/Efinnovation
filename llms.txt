@@ -20,8 +20,11 @@
 - [Blog y Artículos Técnicos](https://efinnovation.cl/blog.html): Guías sobre automatización, n8n y ciberseguridad empresarial en Chile.
 - [Comparativa n8n vs Zapier](https://efinnovation.cl/blog/posts/n8n-vs-zapier-automatizacion-empresas-chile.html): Análisis de costos y privacidad de datos.
 - [Agentes de IA sin Alucinaciones](https://efinnovation.cl/blog/posts/agentes-de-ia-para-empresas-sin-alucinaciones.html): Arquitectura RAG empresarial.
+- [Automatización Contable SII y Conciliación ERP](https://efinnovation.cl/blog/posts/automatizacion-contable-sii-conciliacion-erp.html): Integración de DTE, F29 y conciliación bancaria en Chile.
+- [Cuándo Reemplazar Excel por una Aplicación Web a Medida](https://efinnovation.cl/blog/posts/cuando-reemplazar-excel-por-aplicacion-web-a-medida.html): Criterios técnicos, seguridad y costos para pymes.
 
 ## Contacto y Diagnóstico
 
 - [Diagnóstico Operativo Gratuito](https://efinnovation.cl/#diagnostico): Agenda una sesión de evaluación para tu empresa en Santiago o remoto.
+- [Agenda de Diagnóstico (30 min)](https://calendly.com/franco-blanco-efinnovation/30min): Reserva directa por Google Meet.
 - [Contacto WhatsApp](https://wa.me/56974263408): Comunicación directa con ingeniería de Efinnovation.

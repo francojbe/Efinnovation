@@ -21,37 +21,60 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Automatización de Última Milla y Guías de Despacho con IA",
-      "provider": {
-        "@type": "Organization",
-        "name": "Efinnovation",
-        "url": "https://efinnovation.cl",
-        "logo": "https://efinnovation.cl/assets/img/hero-logo.png",
-        "sameAs": [
-          "https://www.linkedin.com/company/efinnovation",
-          "https://www.instagram.com/efinnovation"
-        ]
-      },
-      "areaServed": { "@type": "Country", "name": "Chile" },
-      "description": "Digitalización de última milla mediante OCR de guías de despacho, tracking en tiempo real por WhatsApp e integración TMS/ERP en Chile."
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://efinnovation.cl/logistica.html#service",
+          "name": "Automatización de Última Milla y Guías de Despacho con IA",
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://efinnovation.cl/#organization",
+            "name": "Efinnovation SpA",
+            "url": "https://efinnovation.cl",
+            "logo": "https://efinnovation.cl/assets/img/hero-logo.png"
+          },
+          "areaServed": { "@type": "Country", "name": "Chile" },
+          "description": "Digitalización de última milla mediante OCR de guías de despacho, tracking en tiempo real por WhatsApp e integración TMS/ERP en Chile."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://efinnovation.cl/" },
+            { "@type": "ListItem", "position": 2, "name": "Soluciones para Logística", "item": "https://efinnovation.cl/logistica.html" }
+          ]
+        }
+      ]
     }
     </script>
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-5RBKKPMJ');</script>
+    <!-- Google Tag Manager (diferido para velocidad inicial) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,id){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName('script')[0],j=d.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+id;
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        w.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      w.addEventListener('load',function(){setTimeout(loadGTM,3500);},{once:true});
+    })(window,document,'GTM-5RBKKPMJ');
+    </script>
     <!-- End Google Tag Manager -->
 
     <link rel="icon" type="image/png" href="assets/img/hero-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=4.2">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="css/style.css?v=4.3">
     <script src="js/lead-capture.js?v=1.1" defer></script>
     <style>
         .lp-hero { display: flex; align-items: center; padding: 130px 24px 44px; }
@@ -98,6 +121,8 @@
             </a>
         </div>
     </nav>
+
+    <main>
 
     <section class="lp-hero">
         <div class="lp-hero-inner">
@@ -190,6 +215,8 @@
     </section>
 
     <!-- Footer Corporativo Unificado -->
+    </main>
+
     <footer class="footer-modern">
         <div class="footer-container">
             <div class="footer-brand">
@@ -197,13 +224,13 @@
                 <p>Consultoría e ingeniería en Automatización de Procesos (n8n), Inteligencia Artificial Aplicada, Desarrollo de Software a Medida y Seguridad de la Información para empresas en Chile.</p>
             </div>
             <div class="footer-info">
-                <h4>Contacto Directo</h4>
+                <h3>Contacto Directo</h3>
                 <p><i class="fas fa-envelope"></i> <a href="mailto:contacto@efinnovation.cl">contacto@efinnovation.cl</a></p>
                 <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/56974263408" target="_blank" rel="noopener noreferrer">+56 9 7426 3408</a></p>
                 <p><i class="fas fa-location-dot"></i> Santiago, Chile</p>
             </div>
             <div class="footer-social">
-                <h4>Enlaces y Redes</h4>
+                <h3>Enlaces y Redes</h3>
                 <div class="social-links" style="margin-bottom: 16px;">
                     <a href="https://www.linkedin.com/in/francojbe/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Franco Blanco"><i class="fab fa-linkedin"></i></a>
                     <a href="https://www.instagram.com/efinnovation" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Efinnovation"><i class="fab fa-instagram"></i></a>

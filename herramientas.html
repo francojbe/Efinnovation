@@ -2,15 +2,24 @@
 <html lang="es">
 
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-5RBKKPMJ');</script>
+    <!-- Google Tag Manager (diferido para velocidad inicial) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,id){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName('script')[0],j=d.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+id;
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        w.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      w.addEventListener('load',function(){setTimeout(loadGTM,3500);},{once:true});
+    })(window,document,'GTM-5RBKKPMJ');
+    </script>
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
@@ -21,15 +30,55 @@
     <link rel="canonical" href="https://efinnovation.cl/herramientas.html">
 
     <!-- CSS & Fonts -->
-    <link rel="stylesheet" href="css/style.css?v=4.2">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <link rel="icon" type="image/png" href="assets/img/hero-logo.png">
+
+    <!-- Schema.org JSON-LD: WebApplication + BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://efinnovation.cl/herramientas.html#app",
+          "name": "Suite de Herramientas Contables, Tributarias y Laborales Gratuitas",
+          "url": "https://efinnovation.cl/herramientas.html",
+          "description": "Suite gratuita y privada (Zero-Knowledge en navegador) de calculadoras contables, tributarias y laborales para pymes y contadores en Chile.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "inLanguage": "es-CL",
+          "isAccessibleForFree": true,
+          "dateModified": "2026-12-18",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "CLP"
+          },
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://efinnovation.cl/#organization",
+            "name": "Efinnovation SpA",
+            "url": "https://efinnovation.cl"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://efinnovation.cl/" },
+            { "@type": "ListItem", "position": 2, "name": "Herramientas Gratuitas", "item": "https://efinnovation.cl/herramientas.html" }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Lead Capture Module -->
     <script src="js/lead-capture.js?v=1.1" defer></script>
 
     <!-- SheetJS CDN para exportaciones -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 
     <style>
         :root {
@@ -1118,6 +1167,12 @@
                 </a>
             </div>
 
+            <aside class="ymyl-notice" aria-label="Fuentes oficiales y vigencia de parámetros">
+                <p><strong>Parámetros referenciales cargados (revisados al 16 de diciembre de 2026):</strong> UTM $71.649, UF $40.800, tope imponible AFP 90,0 UF y tope AFC 135,2 UF. Ajústalos en cada calculadora según el mes tributario vigente.</p>
+                <p><strong>Fuentes oficiales:</strong> <a href="https://www.sii.cl" target="_blank" rel="noopener noreferrer">SII (valores UTM y tablas tributarias)</a>, <a href="https://www.dt.gob.cl" target="_blank" rel="noopener noreferrer">Dirección del Trabajo</a> y <a href="https://www.bcn.cl/leychile" target="_blank" rel="noopener noreferrer">BCN LeyChile (Código del Trabajo y D.L. 824)</a>.</p>
+                <p><strong>Aviso:</strong> los resultados son referenciales y de apoyo; no reemplazan la validación de un contador o asesor tributario ante el SII o la Dirección del Trabajo.</p>
+            </aside>
+
             <div class="tool-lead-card">
                 <div class="tool-lead-header">
                     <h4><i class="fas fa-paper-plane" aria-hidden="true"></i> Solicita una evaluación técnica para automatizar este flujo</h4>
@@ -1192,7 +1247,7 @@
                     Desarrollo de Software a Medida y Seguridad de la Información para empresas en Chile.</p>
             </div>
             <div class="footer-info">
-                <h4>Contacto Directo</h4>
+                <h3>Contacto Directo</h3>
                 <p><i class="fas fa-envelope"></i> <a
                         href="mailto:contacto@efinnovation.cl">contacto@efinnovation.cl</a></p>
                 <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/56974263408" target="_blank"
@@ -1200,7 +1255,7 @@
                 <p><i class="fas fa-location-dot"></i> Santiago, Chile</p>
             </div>
             <div class="footer-social">
-                <h4>Enlaces y Redes</h4>
+                <h3>Enlaces y Redes</h3>
                 <div class="social-links" style="margin-bottom: 16px;">
                     <a href="https://www.linkedin.com/in/francojbe/" target="_blank" rel="noopener noreferrer"
                         aria-label="LinkedIn de Franco Blanco"><i class="fab fa-linkedin"></i></a>

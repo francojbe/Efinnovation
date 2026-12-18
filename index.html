@@ -25,30 +25,43 @@
     <meta name="twitter:description" content="Automatizamos procesos, integramos agentes de IA y desarrollamos software a medida con enfoque en Seguridad de la Información.">
     <meta name="twitter:image" content="https://efinnovation.cl/assets/og-image.jpg">
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-5RBKKPMJ');</script>
+    <!-- Google Tag Manager (diferido para velocidad inicial) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,id){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName('script')[0],j=d.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+id;
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        w.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      w.addEventListener('load',function(){setTimeout(loadGTM,3500);},{once:true});
+    })(window,document,'GTM-5RBKKPMJ');
+    </script>
     <!-- End Google Tag Manager -->
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/img/hero-logo.png">
 
-    <!-- Fonts -->
+    <!-- Fonts (no bloqueantes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
     <!-- CSS Principal -->
-    <link rel="stylesheet" href="css/style.css?v=4.2">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.1/build/css/intlTelInput.css">
+    <link rel="stylesheet" href="css/style.css?v=4.3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <!-- Custom JS -->
     <script src="js/lead-capture.js?v=1.1" defer></script>
-    <script src="js/script.js?v=4.2" defer></script>
+    <script src="js/script.js?v=4.3" defer></script>
 
     <!-- Content Security Policy (Actualizada para permitir GTM, GA4 y Google Ads sin bloqueo) -->
     <meta http-equiv="Content-Security-Policy"
@@ -56,133 +69,98 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#0B0F17">
 
-    <!-- Schema.org JSON-LD: Organization -->
+    <!-- Schema.org JSON-LD: Unified @graph (Organization, WebSite, Service) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Efinnovation",
-      "url": "https://efinnovation.cl",
-      "logo": "https://efinnovation.cl/assets/img/hero-logo.png",
-      "description": "Consultoría e implementación en Automatización de Procesos (n8n), Agentes de Inteligencia Artificial, Desarrollo de Software a Medida y Adopción Segura de IA para empresas en Chile.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+56-9-7426-3408",
-        "email": "contacto@efinnovation.cl",
-        "contactType": "sales",
-        "areaServed": "CL",
-        "availableLanguage": "Spanish"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/francojbe/",
-        "https://www.linkedin.com/company/efinnovation",
-        "https://www.instagram.com/efinnovation"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Santiago",
-        "addressRegion": "Región Metropolitana",
-        "addressCountry": "CL"
-      }
-    }
-    </script>
-
-    <!-- Schema.org JSON-LD: Services -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Consultoría en IA, Automatización de Procesos y Desarrollo de Software",
-      "provider": {
-        "@type": "Organization",
-        "name": "Efinnovation",
-        "url": "https://efinnovation.cl",
-        "logo": "https://efinnovation.cl/assets/img/hero-logo.png",
-        "sameAs": [
-          "https://www.linkedin.com/in/francojbe/",
-          "https://www.linkedin.com/company/efinnovation",
-          "https://www.instagram.com/efinnovation"
-        ]
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Chile"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Líneas de Servicio Efinnovation",
-        "itemListElement": [
-          {
-            "@type": "Service",
-            "name": "Automatización de procesos e integración de herramientas (n8n y APIs)",
-            "description": "Flujos de trabajo automatizados para conectar ERPs, CRMs, WhatsApp y planillas sin errores."
-          },
-          {
-            "@type": "Service",
-            "name": "Agentes y asistentes de IA con control documental",
-            "description": "Asistentes conversacionales corporativos con consulta documental segura RAG sin alucinaciones."
-          },
-          {
-            "@type": "Service",
-            "name": "Desarrollo de aplicaciones web y software a medida",
-            "description": "Plataformas web privadas, portales de clientes y dashboards operativos sin licencias mensuales en USD."
-          },
-          {
-            "@type": "Service",
-            "name": "Sitios web y landing pages conectadas a procesos comerciales",
-            "description": "Páginas corporativas de alta conversión conectadas directamente al CRM y WhatsApp de ventas."
-          },
-          {
-            "@type": "Service",
-            "name": "Consultoría y diagnóstico de oportunidades de IA",
-            "description": "Evaluación técnica de viabilidad, arquitectura de soluciones y cálculo de retorno de inversión (ROI)."
-          },
-          {
-            "@type": "Service",
-            "name": "Capacitación y acompañamiento para la adopción de IA",
-            "description": "Talleres prácticos y formación para equipos en uso responsable y productivo de modelos de IA."
-          }
-        ]
-      }
-    }
-    </script>
-
-    <!-- Schema.org JSON-LD: FAQPage (Sincronizado 100% con el HTML visible) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "¿Necesito tener un área de informática o saber de tecnología para trabajar con ustedes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Traducimos tus objetivos y problemas operativos a lenguaje claro de negocio. Si no tienes equipo de TI, nos encargamos de toda la configuración e implementación; si ya cuentas con un área de sistemas, trabajamos en conjunto respetando sus políticas de infraestructura y seguridad."
+          "@type": "Organization",
+          "@id": "https://efinnovation.cl/#organization",
+          "name": "Efinnovation",
+          "legalName": "Efinnovation SpA",
+          "url": "https://efinnovation.cl",
+          "logo": "https://efinnovation.cl/assets/img/hero-logo.png",
+          "description": "Consultoría e implementación en Automatización de Procesos (n8n), Agentes de Inteligencia Artificial, Desarrollo de Software a Medida y Adopción Segura de IA para empresas en Chile.",
+          "founder": {
+            "@id": "https://efinnovation.cl/liderazgo.html#franco-blanco"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+56-9-7426-3408",
+            "email": "contacto@efinnovation.cl",
+            "contactType": "sales",
+            "areaServed": "CL",
+            "availableLanguage": "Spanish"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/francojbe/",
+            "https://www.linkedin.com/company/efinnovation",
+            "https://www.instagram.com/efinnovation"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Santiago",
+            "addressRegion": "Región Metropolitana",
+            "addressCountry": "CL"
           }
         },
         {
-          "@type": "Question",
-          "name": "¿Tengo que cambiar los programas o el sistema que ya usa mi empresa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En la mayoría de los casos, no. Priorizamos conectar y aprovechar las herramientas que ya utilizas (Google Workspace, Microsoft 365, tu CRM, tu ERP, facturación electrónica o WhatsApp) mediante integraciones seguras con n8n y APIs. Solo proponemos desarrollar software nuevo cuando realmente te falta una herramienta para operar."
+          "@type": "WebSite",
+          "@id": "https://efinnovation.cl/#website",
+          "url": "https://efinnovation.cl/",
+          "name": "Efinnovation",
+          "inLanguage": "es-CL",
+          "publisher": {
+            "@id": "https://efinnovation.cl/#organization"
           }
         },
         {
-          "@type": "Question",
-          "name": "¿Qué pasa si la Inteligencia Artificial se equivoca o recibe una consulta compleja?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ningún modelo de IA es infalible en todos los escenarios. Por eso diseñamos flujos con reglas de validación, consulta acotada a documentos oficiales de tu empresa y supervisión humana (Human-in-the-Loop) para aprobar acciones críticas o derivar casos sensibles a tu equipo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuánto toma implementar un proyecto y cómo se define el valor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende del alcance. Una automatización puntual o un sitio web conectado a tu flujo comercial suele estar operativo en 2 a 4 semanas. Proyectos de integración entre varios sistemas o aplicaciones a medida toman entre 4 y 8 semanas por fases. Tras una conversación inicial de diagnóstico sin costo, entregamos una propuesta cerrada con entregables, plazos y valores claros."
+          "@type": "Service",
+          "@id": "https://efinnovation.cl/#service",
+          "serviceType": "Consultoría en IA, Automatización de Procesos y Desarrollo de Software",
+          "provider": {
+            "@id": "https://efinnovation.cl/#organization"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Chile"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Líneas de Servicio Efinnovation",
+            "itemListElement": [
+              {
+                "@type": "Service",
+                "name": "Automatización de procesos e integración de herramientas (n8n y APIs)",
+                "description": "Flujos de trabajo automatizados para conectar ERPs, CRMs, WhatsApp y planillas sin errores."
+              },
+              {
+                "@type": "Service",
+                "name": "Agentes y asistentes de IA con control documental",
+                "description": "Asistentes conversacionales corporativos con consulta documental segura RAG sin alucinaciones."
+              },
+              {
+                "@type": "Service",
+                "name": "Desarrollo de aplicaciones web y software a medida",
+                "description": "Plataformas web privadas, portales de clientes y dashboards operativos sin licencias mensuales en USD."
+              },
+              {
+                "@type": "Service",
+                "name": "Sitios web y landing pages conectadas a procesos comerciales",
+                "description": "Páginas corporativas de alta conversión conectadas directamente al CRM y WhatsApp de ventas."
+              },
+              {
+                "@type": "Service",
+                "name": "Consultoría y diagnóstico de oportunidades de IA",
+                "description": "Evaluación técnica de viabilidad, arquitectura de soluciones y cálculo de retorno de inversión (ROI)."
+              },
+              {
+                "@type": "Service",
+                "name": "Capacitación y acompañamiento para la adopción de IA",
+                "description": "Talleres prácticos y formación para equipos en uso responsable y productivo de modelos de IA."
+              }
+            ]
           }
         }
       ]
@@ -207,13 +185,10 @@
                 </div>
             </a>
             <ul class="nav-links">
-                <li><a href="#inicio" class="active">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#segmentos">Empresas</a></li>
-                <li><a href="#metodologia">Cómo trabajamos</a></li>
-                <li><a href="liderazgo.html">Liderazgo y Seguridad</a></li>
+                <li><a href="#metodologia">Método</a></li>
+                <li><a href="liderazgo.html">Liderazgo</a></li>
                 <li><a href="herramientas.html" style="color: var(--accent); font-weight: 700;">Herramientas</a></li>
-                <li><a href="preguntas.html">Preguntas</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="#diagnostico" class="nav-cta-btn">Solicitar diagnóstico</a></li>
             </ul>
@@ -431,9 +406,9 @@
                                 <h3>WhatsApp de Ventas & Atención Comercial Inmediata</h3>
                                 <p>Cuando los clientes escriben fuera de horario o tus ejecutivos están saturados, las cotizaciones se atrasan y las ventas se pierden. Diseñamos agentes conversacionales conectados a tu catálogo, lista de precios y stock en tiempo real.</p>
                                 <ul class="panel-feature-list">
-                                    <li><i class="fas fa-circle-check"></i> <strong>Cotizaciones inmediatas en PDF:</strong> Envío automático de presupuestos en menos de 3 segundos directo al chat.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Derivación inteligente a vendedor humano:</strong> Traspaso inmediato de la conversación cuando el cliente solicita negociación o cierre.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Registro automático en tu CRM:</strong> Cada conversación, número y lead queda sincronizado en tu base de datos o planilla sin copiar a mano.</li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Cotizaciones inmediatas en PDF:</strong> Envío automático de presupuestos en menos de 3 segundos directo al chat.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Derivación inteligente a vendedor humano:</strong> Traspaso inmediato de la conversación cuando el cliente solicita negociación o cierre.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Registro automático en tu CRM:</strong> Cada conversación, número y lead queda sincronizado en tu base de datos o planilla sin copiar a mano.</span></li>
                                 </ul>
                                 <a href="#diagnostico" class="btn-corp-primary" style="padding: 10px 22px; font-size: 0.9rem;">
                                     <span>Evaluar automatización de WhatsApp</span>
@@ -482,9 +457,9 @@
                                 <h3>Sincronización Directa de Facturas SII y Bancos</h3>
                                 <p>Descargar DTEs a mano desde el portal del SII y transcribir montos a planillas genera desajustes al cierre de mes y multas innecesarias. Automatizamos la descarga, validación con órdenes de compra y conciliación bancaria.</p>
                                 <ul class="panel-feature-list">
-                                    <li><i class="fas fa-circle-check"></i> <strong>Descarga y lectura automática de DTEs:</strong> Procesamiento de facturas de compra y venta en XML y PDF sin intervención humana.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Cruce automático con órdenes y cartola bancaria:</strong> Emparejamiento de pagos, transferencias y alertas de facturas duplicadas.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Preparación para el F29:</strong> Cierres contables ordenados y auditables, entregando al contador reportes limpios y listos para declarar.</li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Descarga y lectura automática de DTEs:</strong> Procesamiento de facturas de compra y venta en XML y PDF sin intervención humana.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Cruce automático con órdenes y cartola bancaria:</strong> Emparejamiento de pagos, transferencias y alertas de facturas duplicadas.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Preparación para el F29:</strong> Cierres contables ordenados y auditables, entregando al contador reportes limpios y listos para declarar.</span></li>
                                 </ul>
                                 <a href="#diagnostico" class="btn-corp-primary" style="padding: 10px 22px; font-size: 0.9rem;">
                                     <span>Automatizar integración SII</span>
@@ -533,9 +508,9 @@
                                 <h3>De Planillas Excel Compartidas a Software Privado</h3>
                                 <p>Las hojas de cálculo compartidas son frágiles: se borran fórmulas, se filtran datos confidenciales y nadie sabe quién modificó un registro. Desarrollamos plataformas web privadas y ágiles adaptadas exactamente al flujo operativo de tu empresa.</p>
                                 <ul class="panel-feature-list">
-                                    <li><i class="fas fa-circle-check"></i> <strong>Permisos por rol y auditoría completa:</strong> Cada colaborador ve y edita solo lo que le corresponde, registrando hora y autor de cada cambio.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Diseñado para terreno y bodega:</strong> Compatible con celulares, tablets y lectores de códigos de barra sin retrasos.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Sin suscripciones mensuales por usuario en USD:</strong> El software y la base de datos son propiedad de tu empresa, sin depender de licencias externas.</li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Permisos por rol y auditoría completa:</strong> Cada colaborador ve y edita solo lo que le corresponde, registrando hora y autor de cada cambio.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Diseñado para terreno y bodega:</strong> Compatible con celulares, tablets y lectores de códigos de barra sin retrasos.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Sin suscripciones mensuales por usuario en USD:</strong> El software y la base de datos son propiedad de tu empresa, sin depender de licencias externas.</span></li>
                                 </ul>
                                 <a href="#diagnostico" class="btn-corp-primary" style="padding: 10px 22px; font-size: 0.9rem;">
                                     <span>Cotizar desarrollo privado</span>
@@ -584,9 +559,9 @@
                                 <h3>Asistentes de IA Contextuales con Cero Alucinaciones</h3>
                                 <p>Un modelo de lenguaje abierto inventa respuestas cuando no tiene límites claros. Implementamos arquitectura RAG (Generación Aumentada por Recuperación) donde el asistente responde estrictamente basado en tus manuales, políticas y procedimientos internos.</p>
                                 <ul class="panel-feature-list">
-                                    <li><i class="fas fa-circle-check"></i> <strong>Citas y fuentes verificadas:</strong> El asistente indica con precisión el manual y el párrafo del cual extrajo la información.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Protección de datos empresariales:</strong> Tu información no se utiliza para entrenar modelos públicos de terceros.</li>
-                                    <li><i class="fas fa-circle-check"></i> <strong>Supervisión humana:</strong> Respaldado por protocolos de seguridad de la información dirigidos por Franco Blanco (Magíster en Ciberseguridad).</li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Citas y fuentes verificadas:</strong> El asistente indica con precisión el manual y el párrafo del cual extrajo la información.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Protección de datos empresariales:</strong> Tu información no se utiliza para entrenar modelos públicos de terceros.</span></li>
+                                    <li><i class="fas fa-circle-check"></i><span><strong>Supervisión humana:</strong> Respaldado por protocolos de seguridad de la información dirigidos por Franco Blanco (Magíster en Ciberseguridad).</span></li>
                                 </ul>
                                 <a href="#diagnostico" class="btn-corp-primary" style="padding: 10px 22px; font-size: 0.9rem;">
                                     <span>Evaluar asistente de IA seguro</span>
@@ -1042,9 +1017,6 @@
             <p>&copy; 2026 Efinnovation · Consultoría en Ingeniería, Automatización e IA. Todos los derechos reservados. &nbsp;|&nbsp; <a href="privacidad.html" style="color: var(--text-muted); text-decoration: underline;">Política de Privacidad</a></p>
         </div>
     </footer>
-
-    <!-- Phone Picker JS -->
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.1/build/js/intlTelInput.min.js"></script>
 </body>
 
 </html>

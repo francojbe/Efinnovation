@@ -54,7 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!form) return;
 
         let iti = null;
-        if (phoneInput && typeof window.intlTelInput !== 'undefined') {
+        let itiLoading = false;
+        const initIntlTelInput = () => {
+            if (!phoneInput || iti || typeof window.intlTelInput === 'undefined') return;
             try {
                 iti = window.intlTelInput(phoneInput, {
                     initialCountry: 'cl',
@@ -65,6 +67,45 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 console.warn('Phone input init warning:', err);
             }
+        };
+        const loadIntlTelInput = () => {
+            if (!phoneInput || iti || itiLoading) return;
+            if (typeof window.intlTelInput !== 'undefined') {
+                initIntlTelInput();
+                return;
+            }
+            itiLoading = true;
+            if (!document.querySelector('link[href*="intlTelInput.css"]')) {
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.1/build/css/intlTelInput.css';
+                document.head.appendChild(css);
+            }
+            const existingScript = document.querySelector('script[src*="intlTelInput.min.js"]');
+            if (existingScript) {
+                existingScript.addEventListener('load', initIntlTelInput, { once: true });
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.1/build/js/intlTelInput.min.js';
+            script.async = true;
+            script.onload = initIntlTelInput;
+            script.onerror = () => { itiLoading = false; };
+            document.head.appendChild(script);
+        };
+        if (phoneInput) {
+            const observeTarget = document.getElementById('diagnostico') || form;
+            if ('IntersectionObserver' in window && observeTarget) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        loadIntlTelInput();
+                        observer.disconnect();
+                    }
+                }, { rootMargin: '300px' });
+                observer.observe(observeTarget);
+            }
+            form.addEventListener('pointerenter', loadIntlTelInput, { once: true, passive: true });
+            form.addEventListener('focusin', loadIntlTelInput, { once: true });
         }
 
         // Track form_start micro-conversion once per session
